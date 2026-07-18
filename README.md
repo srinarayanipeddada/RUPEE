@@ -58,12 +58,12 @@ python train_model.py
 ```bash
 cd frontend
 npm install
-cp .env.example .env       # set REACT_APP_API_BASE_URL if backend isn't on :8000
+cp .env.example .env       # set REACT_APP_API_BASE_URL if backend isn't on https://www.rupee.com/api
 npm start
 ```
 
 The app runs at http://localhost:3000 and talks to the API at
-http://localhost:8000/api by default.
+https://www.rupee.com/api by default.
 
 ## Getting a real www URL (deployment)
 
