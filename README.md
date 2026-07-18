@@ -1,4 +1,10 @@
-# RUPEE — AI-Powered Alternative Credit Assessment Platform
+echo "# RUPEE" >> README.md
+git init
+git add README.md
+git commit -m "first commit"
+git branch -M main
+git remote add origin https://github.com/srinarayanipeddada/RUPEE.git
+git push -u origin main.\venv\Scripts\python.exe manage.py runserver# RUPEE — AI-Powered Alternative Credit Assessment Platform
 
 RUPEE evaluates financial health and repayment capacity using verified
 transaction data (income, expenses, savings, transaction frequency,
@@ -37,7 +43,8 @@ cd backend
 python -m venv venv && source venv/bin/activate      # Windows: venv\Scripts\activate
 pip install -r requirements.txt
 cp .env.example .env                                  # then edit DB creds / API keys
-# create MySQL database `rupee_db` first
+# For local development, use SQLite by default
+# set USE_SQLITE=True in .env and leave DATABASE_URL commented out
 python manage.py makemigrations
 python manage.py migrate
 python manage.py createsuperuser
@@ -59,6 +66,7 @@ python train_model.py
 cd frontend
 npm install
 cp .env.example .env       # set REACT_APP_API_BASE_URL if backend isn't on https://www.rupee.com/api
+# For local development, uncomment the local backend URL in frontend/.env
 npm start
 ```
 
@@ -86,14 +94,18 @@ domain, e.g. `www.rupee.com`, under Project Settings → Domains).
 
 **3. Custom domain setup**
 - In Vercel, add `www.rupee.com` as a custom domain for the frontend project.
+- In Vercel, set the environment variable `REACT_APP_API_BASE_URL=https://www.rupee.com/api`.
+- On your DNS provider, add the records Vercel provides for `www.rupee.com`.
 - In Render, keep your backend service URL and update `CORS_ALLOWED_ORIGINS` / `CSRF_TRUSTED_ORIGINS` to include `https://www.rupee.com`.
-- On your DNS provider, create the records Vercel provides for `www.rupee.com`.
-- If you want the frontend to serve under `www.rupee.com` and proxy `/api/*` to the backend, the current `frontend/vercel.json` rewrite handles that.
+- The current `frontend/vercel.json` rewrite sends `/api/*` requests to `https://rupee-backend.onrender.com/api/*` so the frontend can be served from `www.rupee.com`.
 
-**4. Close the loop:** go back to Render and set `CORS_ALLOWED_ORIGINS` /
-`CSRF_TRUSTED_ORIGINS` to your final frontend domain, then redeploy.
-`localhost`. Free tiers on Render spin down when idle, so the first request
-after inactivity can take ~30s to wake up — upgrade the plan if that matters.
+**4. Close the loop:**
+- Confirm Vercel is serving `https://www.rupee.com`.
+- Confirm Render backend is still available at `https://rupee-backend.onrender.com`.
+- Ensure Render env vars include `CORS_ALLOWED_ORIGINS=https://www.rupee.com` and `CSRF_TRUSTED_ORIGINS=https://www.rupee.com`.
+- Redeploy both services if you change environment values.
+
+Free tiers on Render and Vercel may sleep when idle, so the first request after inactivity can take ~30s to wake up.
 
 ## Key API endpoints
 

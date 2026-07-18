@@ -7,3 +7,5 @@ node_modules/
 build/
 *.pkl
 .DS_Store
+staticfiles/
+backend/staticfiles/
