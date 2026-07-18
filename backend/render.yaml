@@ -19,11 +19,5 @@ services:
         value: "https://www.rupee.com,https://rupee.com"
       - key: CSRF_TRUSTED_ORIGINS
         value: "https://www.rupee.com,https://rupee.com"
-      - key: DATABASE_URL
-        fromDatabase:
-          name: rupee-db
-          property: connectionString
-
-databases:
-  - name: rupee-db
-    plan: free
+      - key: USE_SQLITE
+        value: "True"
