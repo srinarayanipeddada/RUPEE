@@ -14,10 +14,10 @@ services:
       - key: DEBUG
         value: "False"
       - key: ALLOWED_HOSTS
-        value: "rupee-backend.onrender.com,www.rupee.com,rupee.com"
+        value: "rupee-backend.onrender.com,www.rupee-ai.com,rupee-ai.com"
       - key: CORS_ALLOWED_ORIGINS
-        value: "https://www.rupee.com,https://rupee.com"
+        value: "https://www.rupee-ai.com,https://rupee-ai.com"
       - key: CSRF_TRUSTED_ORIGINS
-        value: "https://www.rupee.com,https://rupee.com"
+        value: "https://www.rupee-ai.com,https://rupee-ai.com"
       - key: USE_SQLITE
         value: "True"
