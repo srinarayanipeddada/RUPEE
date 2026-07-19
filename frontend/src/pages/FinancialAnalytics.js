@@ -29,9 +29,12 @@ export default function FinancialAnalytics() {
     getLatestCreditScore().then((res) => setLatestScore(res.data)).catch(() => {});
   }, []);
 
-  if (!data) return <div className="page">Loading analytics...</div>;
+  const trend = React.useMemo(
+    () => (data ? mergeTrends(data.income_trend, data.expenses_trend, data.savings_trend) : []),
+    [data],
+  );
 
-  const trend = mergeTrends(data.income_trend, data.expenses_trend, data.savings_trend);
+  if (!data) return <div className="page">Loading analytics...</div>;
 
   return (
     <div className="page analytics-page">

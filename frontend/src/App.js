@@ -12,6 +12,7 @@ import NLPAssistant from './pages/NLPAssistant';
 import CreditAnalysis from './pages/CreditAnalysis';
 import SmartWallet from './pages/SmartWallet';
 import FinancialAnalytics from './pages/FinancialAnalytics';
+import NotFound from './pages/NotFound';
 
 export default function App() {
   return (
@@ -28,9 +29,10 @@ export default function App() {
             <Route path="/credit-analysis" element={<ProtectedRoute><CreditAnalysis /></ProtectedRoute>} />
             <Route path="/wallet" element={<ProtectedRoute><SmartWallet /></ProtectedRoute>} />
             <Route path="/analytics" element={<ProtectedRoute><FinancialAnalytics /></ProtectedRoute>} />
-          </Routes>
-        </main>
-      </AuthProvider>
-    </BrowserRouter>
-  );
+           <Route path="*" element={<NotFound />} />
+         </Routes>
+       </main>
+     </AuthProvider>
+   </BrowserRouter>
+ );
 }
