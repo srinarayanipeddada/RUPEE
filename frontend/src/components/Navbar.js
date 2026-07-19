@@ -21,7 +21,7 @@ export default function Navbar() {
           <Link to="/credit-analysis">Credit Analysis</Link>
           <Link to="/wallet">Smart Wallet</Link>
           <Link to="/analytics">Analytics</Link>
-          <button onClick={handleLogout} className="btn-link">Logout</button>
+          <button type="button" onClick={handleLogout} className="btn-link" aria-label="Logout">Logout</button>
         </div>
       ) : (
         <div className="nav-links">

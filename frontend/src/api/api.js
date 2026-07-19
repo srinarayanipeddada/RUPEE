@@ -1,16 +1,24 @@
 import axios from 'axios';
 
 const API_BASE_URL = process.env.REACT_APP_API_BASE_URL || `${window.location.origin}/api`;
+const ACCESS_TOKEN_KEY = 'access_token';
+const REFRESH_TOKEN_KEY = 'refresh_token';
 
 const api = axios.create({
   baseURL: API_BASE_URL,
 });
 
+const attachAccessToken = (config, token) => {
+  config.headers = config.headers || {};
+  config.headers.Authorization = `Bearer ${token}`;
+  return config;
+};
+
 // Attach JWT access token to every request
 api.interceptors.request.use((config) => {
-  const token = localStorage.getItem('access_token');
+  const token = localStorage.getItem(ACCESS_TOKEN_KEY);
   if (token) {
-    config.headers.Authorization = `Bearer ${token}`;
+    attachAccessToken(config, token);
   }
   return config;
 });
@@ -22,15 +30,19 @@ api.interceptors.response.use(
     const original = error.config;
     if (error.response?.status === 401 && !original._retry) {
       original._retry = true;
-      const refresh = localStorage.getItem('refresh_token');
+      const refresh = localStorage.getItem(REFRESH_TOKEN_KEY);
       if (refresh) {
         try {
           const { data } = await axios.post(`${API_BASE_URL}/token/refresh/`, { refresh });
-          localStorage.setItem('access_token', data.access);
-          original.headers.Authorization = `Bearer ${data.access}`;
+          localStorage.setItem(ACCESS_TOKEN_KEY, data.access);
+          if (data.refresh) {
+            localStorage.setItem(REFRESH_TOKEN_KEY, data.refresh);
+          }
+          attachAccessToken(original, data.access);
           return api(original);
         } catch (e) {
-          localStorage.clear();
+          localStorage.removeItem(ACCESS_TOKEN_KEY);
+          localStorage.removeItem(REFRESH_TOKEN_KEY);
           window.location.href = '/login';
         }
       }
