@@ -16,7 +16,7 @@ SECRET_KEY = os.getenv('SECRET_KEY', 'dev-secret-key-change-me')
 DEBUG = os.getenv('DEBUG', 'True') == 'True'
 
 # Comma-separated list, e.g. "api.rupee.com,rupee-backend.onrender.com"
-ALLOWED_HOSTS = os.getenv('ALLOWED_HOSTS', 'www.rupee,rupee,www.rupee.com,rupee.com,localhost,127.0.0.1,0.0.0.0').split(',')
+ALLOWED_HOSTS = os.getenv('ALLOWED_HOSTS', 'www.rupee-ai.com,rupee-ai.com,localhost,127.0.0.1,0.0.0.0').split(',')
 
 # Public host/port configuration for deployed or forwarded environments.
 HOST_NAME = os.getenv('HOST_NAME', '0.0.0.0')
@@ -174,8 +174,8 @@ if _csrf_env:
     CSRF_TRUSTED_ORIGINS = _csrf_env.split(',')
 else:
     CSRF_TRUSTED_ORIGINS = [
-        'https://www.rupee.com',
-        'https://rupee.com',
+        'https://www.rupee-ai.com',
+        'https://rupee-ai.com',
         'http://localhost:3000',
         'http://localhost:8000',
     ]
