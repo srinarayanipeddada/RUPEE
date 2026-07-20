@@ -1,0 +1,110 @@
+.dashboard{
+    padding:40px;
+    background:#f8fafc;
+    min-height:100vh;
+}
+
+.dashboard-header h1{
+    font-size:40px;
+    color:#111827;
+}
+
+.dashboard-header p{
+    color:#6b7280;
+    margin-top:10px;
+}
+
+.dashboard-cards{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:25px;
+    margin-top:35px;
+}
+
+.card{
+    background:#fff;
+    padding:25px;
+    border-radius:20px;
+    box-shadow:0 15px 30px rgba(0,0,0,.08);
+    transition:.3s;
+}
+
+.card:hover{
+    transform:translateY(-6px);
+}
+
+.wallet{
+    border-left:6px solid #4F46E5;
+}
+
+.score{
+    border-left:6px solid #06B6D4;
+}
+
+.loan{
+    border-left:6px solid #22C55E;
+}
+
+.card h3{
+    color:#6b7280;
+}
+
+.card h1{
+    margin:15px 0;
+    font-size:36px;
+}
+
+.chart-section{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:25px;
+    margin-top:40px;
+}
+
+.chart-card{
+    background:white;
+    border-radius:20px;
+    padding:25px;
+    box-shadow:0 15px 30px rgba(0,0,0,.08);
+}
+
+
+
+.transactions{
+    margin-top:40px;
+    background:white;
+    border-radius:20px;
+    padding:25px;
+    box-shadow:0 15px 30px rgba(0,0,0,.08);
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    margin-top:20px;
+}
+
+th,td{
+    padding:15px;
+    text-align:left;
+    border-bottom:1px solid #e5e7eb;
+}
+
+.insights{
+    margin-top:35px;
+    background:linear-gradient(135deg,#4F46E5,#7C3AED);
+    color:white;
+    padding:30px;
+    border-radius:20px;
+}
+
+.insights p{
+    margin-top:15px;
+    line-height:28px;
+}
+
+@media(max-width:900px){
+.chart-section{
+grid-template-columns:1fr;
+}
+}
