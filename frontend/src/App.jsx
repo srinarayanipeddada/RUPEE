@@ -1,11 +1,11 @@
 import React, { Suspense, lazy } from 'react';
 import { Routes, Route, NavLink } from 'react-router-dom';
-import Footer from './components/ui/Footer.jsx';
-import Hero from './components/ui/Hero.jsx';
+import Footer from './components/Footer.jsx';
+import Hero from './components/Hero.jsx';
 
-const Home = lazy(() => import('./pages/Home.jsx'));
+const Home = lazy(() => import('./pages/Home.js'));
 const Dashboard = lazy(() => import('./pages/Dashboard.jsx'));
-const Analytics = lazy(() => import('./pages/Analytics.jsx'));
+const Analytics = lazy(() => import('./components/AnalyticsPreview.jsx'));
 
 function Nav() {
   return (
